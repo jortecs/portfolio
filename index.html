@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Jorge Bastori - Creative Developer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Press+Start+2P&display=swap');
+
+        :root {
+            --bg-color: #0f0f0f;
+            --text-color: #e0e0e0;
+            --accent: #5efc8d; /* Verde neón pixel art */
+            --accent-secondary: #9d4edd; /* Morado pixel art */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            -webkit-print-color-adjust: exact;
+        }
+
+        /* Estilos generales */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        h1, h2, h3 {
+            margin: 0;
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+
+        /* HEADER & HERO */
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--accent-secondary);
+            padding-bottom: 40px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Press Start 2P', cursive; /* Fuente Pixelada */
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+
+        .contact-info {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* SECCIONES */
+        section {
+            margin-bottom: 60px;
+            page-break-inside: avoid;
+        }
+
+        h2 {
+            border-left: 5px solid var(--accent);
+            padding-left: 15px;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        p { margin-bottom: 15px; text-align: justify;}
+
+        /* TECH STACK */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .skill-cat h3 { color: var(--accent); font-size: 1rem; margin-bottom: 10px; }
+        .skill-list { font-size: 0.9rem; color: #bbb; }
+
+        /* PROYECTOS GRID */
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .project-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #333;
+        }
+
+        .project-content { padding: 20px; }
+        .project-title { font-weight: bold; color: white; margin-bottom: 5px; }
+        .project-tech { color: var(--accent-secondary); font-size: 0.8rem; font-family: monospace; margin-bottom: 10px; display: block; }
+
+        /* GALERÍAS */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: zoom-in;
+        }
+
+        /* FEATURED LARGE IMAGE */
+        .full-width-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 2px solid #333;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 30px;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* MODAL PARA AMPLIAR IMÁGENES */
+        .img-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        .img-modal-overlay.open {
+            display: flex;
+        }
+        .img-modal-content {
+            max-width: 95vw;
+            max-height: 90vh;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .img-modal-content img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .img-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2rem;
+            color: #fff;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+        }
+
+        /* AJUSTES PARA IMPRESIÓN A PDF */
+        @media print {
+            body { background-color: #0f0f0f; color: #000; } /* Algunos navegadores fuerzan blanco, pero intentaremos mantener estilo */
+            a { text-decoration: none; color: #000; }
+            .container { width: 100%; padding: 0; }
+            h1 { color: #000; }
+            h2 { border-color: #000; }
+        }
+
+        /* RESPONSIVE MOBILE */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            header {
+                padding-bottom: 20px;
+                margin-bottom: 30px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .subtitle {
+                font-size: 0.9rem;
+                letter-spacing: 1px;
+            }
+            .skills-grid,
+            .project-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .project-img,
+            .gallery-item img,
+            .full-width-img {
+                height: auto;
+                max-height: 260px;
+            }
+            section {
+                margin-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Jorge Bastori</h1>
+            <div class="subtitle">CREATIVE FRONT-END DEVELOPER & PIXEL ARTIST</div>
+            <div class="contact-info">
+                📍 Barcelona, España | 📧 jorgebastori@gmail.com | 📱 +34 631 829 066 <br>
+                🔗 github.com/jortecs | 🔗 linkedin.com/in/jorge-bastori
+            </div>
+        </header>
+
+        <section>
+            <h2>01. Perfil Híbrido</h2>
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <div style="flex: 2;">
+                    <p>
+                        Desarrollador Web especializado en <strong>Front-End Creativo</strong> y <strong>Tecnologías Inmersivas (WebVR)</strong>. 
+                        Combino una sólida lógica de programación (React, JS) con una pasión artística por el diseño visual y el Pixel Art.
+                    </p>
+                    <p>
+                        Mi enfoque no es solo escribir código limpio, sino construir experiencias. Desde aplicaciones web funcionales hasta entornos 3D interactivos en el navegador. Poseo un background en Marketing Digital que me permite entender el producto final desde la perspectiva del usuario y la marca.
+                    </p>
+                </div>
+                <div style="flex: 1;">
+                    <img src="EDITS1.png" alt="Retrato editado - estilo retro" style="width: 100%; border-radius: 8px;">
+                </div>
+            </div>
+            
+            <div class="skills-grid" style="margin-top: 20px;">
+                <div class="skill-cat">
+                    <h3>💻 Tech Stack</h3>
+                    <div class="skill-list">ReactJS • JavaScript (ES6+) • HTML5/CSS3 • A-Frame (VR) • Node.js • Firebase</div>
+                </div>
+                <div class="skill-cat">
+                    <h3>🎨 Diseño & Arte</h3>
+                    <div class="skill-list">Pixel Art (Aseprite) • UI/UX Design • Figma • Edición de Video (CapCut/Camtasia) • Photoshop</div>
+                </div>
+                <div class="skill-cat">
+                    <h3>🚀 Soft Skills</h3>
+                    <div class="skill-list">Creatividad • Resolución de problemas • Storytelling • Adaptabilidad • Marketing Digital</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>02. WebVR & Entornos 3D (JavaScript + A-Frame)</h2>
+            <p>Desarrollo de experiencias de Realidad Virtual accesibles desde el navegador web (WebVR) utilizando <strong>A-Frame</strong> y JavaScript.</p>
+            
+            <div class="project-grid">
+                <div class="project-card">
+                    <a href="https://factoriaf5-santacoloma-frontend-ti.github.io/proyecto-final/views/sala_jorge.html" target="_blank" style="color: inherit; text-decoration: none;">
+                        <img src="MANSION1.png" class="project-img" alt="Mansión Embrujada VR - Vista principal">
+                        <div class="project-content">
+                            <div class="project-title">Mansión Embrujada</div>
+                            <span class="project-tech">A-Frame • HTML • JavaScript</span>
+                            <p style="font-size: 0.9rem;">Experiencia inmersiva con narrativa original, personajes 3D e interacción diegética.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="project-card">
+                    <a href="https://jortecs.github.io/Planetario-VR-/" target="_blank" style="color: inherit; text-decoration: none;">
+                        <img src="PLANETARIO.png" class="project-img" alt="Planetario VR - Exploración espacial">
+                        <div class="project-content">
+                            <div class="project-title">Planetario VR</div>
+                            <span class="project-tech">A-Frame • JavaScript • WebVR</span>
+                            <p style="font-size: 0.9rem;">Viaje inmersivo por un cielo estrellado y cuerpos celestes, diseñado para explorarse en primera persona.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="gallery-grid" style="margin-top: 25px;">
+                <div class="gallery-item">
+                    <a href="https://factoriaf5-santacoloma-frontend-ti.github.io/proyecto-final/views/sala_jorge.html" target="_blank">
+                        <img src="MANSION2.png" alt="Mansión Embrujada - Escenario alterno">
+                    </a>
+                </div>
+                <div class="gallery-item">
+                    <a href="https://factoriaf5-santacoloma-frontend-ti.github.io/proyecto-final/views/sala_jorge.html" target="_blank">
+                        <img src="MANSION3.png" alt="Detalle interior mansión 3D">
+                    </a>
+                </div>
+                <div class="gallery-item">
+                    <a href="https://factoriaf5-santacoloma-frontend-ti.github.io/proyecto-final/views/sala_jorge.html" target="_blank">
+                        <img src="MANSION4.png" alt="Pasillo y ambientación de terror">
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-grid" style="margin-top: 30px;">
+                <div class="project-card">
+                    <a href="#" target="_blank" style="color: inherit; text-decoration: none;">
+                        <img src="bubble.png" class="project-img" alt="Bubble game - juego de explotar burbujas bajo el océano">
+                        <div class="project-content">
+                            <div class="project-title">Bubble game</div>
+                            <span class="project-tech">JavaScript • WebGL / 3D</span>
+                            <p style="font-size: 0.9rem;">Juego experimental de explotar burbujas dentro del océano, con ambiente acuático y feedback visual minimalista.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div style="page-break-before: always;"></div>
+
+        <section>
+            <h2>03. Proyectos Front-End</h2>
+            <p>Aplicaciones web funcionales enfocadas en la utilidad, la interacción de usuario y el consumo de datos.</p>
+            
+            <div class="project-grid">
+                <div class="project-card">
+                    <a href="https://jortecs.github.io/Jorgito-Traductor/" target="_blank" style="color: inherit; text-decoration: none;">
+                        <img src="TRADUCTOR.png" class="project-img" style="object-position: top;" alt="Jorgito Traductor - Interfaz de la app">
+                        <div class="project-content">
+                            <div class="project-title">Jorgito Traductor (OCR + Voz)</div>
+                            <span class="project-tech">JavaScript • Web Speech API • Tesseract.js</span>
+                            <p style="font-size: 0.9rem;">Web App capaz de reconocer texto en imágenes y traducirlo con síntesis de voz.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="project-card">
+                    <div class="project-content">
+                        <a href="https://jortecs.github.io/Medidor-de-estres/" target="_blank" style="color: inherit; text-decoration: none; display: block; margin-bottom: 20px;">
+                            <img src="MEDIDOR.jpg" class="project-img" alt="Medidor de Estrés Web - UI principal">
+                            <div>
+                                <div class="project-title">Medidor de Estrés Web</div>
+                                <span class="project-tech">ReactJS • Hooks</span>
+                                <p style="font-size: 0.9rem;">Aplicación interactiva para medir niveles de estrés mediante inputs de usuario y lógica JS.</p>
+                            </div>
+                        </a>
+                        <a href="https://jortecs.github.io/slashermovies/" target="_blank" style="color: inherit; text-decoration: none; display: block;">
+                            <img src="SLASHERMOVIE.png" class="project-img" alt="SlasherMovies App - Catálogo de películas">
+                            <div>
+                                <div class="project-title">SlasherMovies App</div>
+                                <span class="project-tech">React • Firebase</span>
+                                <p style="font-size: 0.9rem;">Catálogo dinámico de películas de terror (SPA) con base de datos en tiempo real.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>04. Pixel Art</h2>
+            <p>Diseño de assets gráficos, personajes y fan art reimaginado en estética 8-bit y 16-bit. Un puente entre la nostalgia y el diseño digital moderno.</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="PIXEL1.png" alt="Pixel Art 1"></div>
+                <div class="gallery-item"><img src="PIXEL2.png" alt="Pixel Art 2"></div>
+                <div class="gallery-item"><img src="PIXEL3.png" alt="Pixel Art 3"></div>
+
+                <div class="gallery-item"><img src="PIXEL4.jpg" alt="Pixel Art 4"></div>
+                <div class="gallery-item"><img src="PIXEL5.png" alt="Pixel Art 5"></div>
+                <div class="gallery-item"><img src="PIXEL6.jpg" alt="Pixel Art 6"></div>
+
+                <div class="gallery-item"><img src="PIXEL7.png" alt="Pixel Art 7"></div>
+                <div class="gallery-item"><img src="PIXEL8.jpg" alt="Pixel Art 8"></div>
+                <div class="gallery-item"><img src="PIXEL9.jpg" alt="Pixel Art 9"></div>
+
+                <div class="gallery-item"><img src="PIXEL10.jpg" alt="Pixel Art 10"></div>
+                <div class="gallery-item"><img src="PIXEL11.jpg" alt="Pixel Art 11"></div>
+                <div class="gallery-item"><img src="PIXEL12.jpg" alt="Pixel Art 12"></div>
+
+                <div class="gallery-item"><img src="PIXEL13.jpg" alt="Pixel Art 13"></div>
+                <div class="gallery-item"><img src="PIXEL14.jpg" alt="Pixel Art 14"></div>
+                <div class="gallery-item"><img src="PIXEL15.jpg" alt="Pixel Art 15"></div>
+
+                <div class="gallery-item"><img src="PIXEL16.jpg" alt="Pixel Art 16"></div>
+                <div class="gallery-item"><img src="PIXEL17.jpg" alt="Pixel Art 17"></div>
+                <div class="gallery-item"><img src="PIXEL18.jpg" alt="Pixel Art 18"></div>
+
+                <div class="gallery-item"><img src="PIXEL19.jpg" alt="Pixel Art 19"></div>
+                <div class="gallery-item"><img src="PIXEL20.jpg" alt="Pixel Art 20"></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>05. Fotografía &amp; Edición</h2>
+            <p>Selección de fotografías intervenidas digitalmente, donde combino color, textura y composición para construir una identidad visual propia.</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="EDITS1.png" alt="Foto editada 1"></div>
+                <div class="gallery-item"><img src="EDITS2.png" alt="Foto editada 2"></div>
+                <div class="gallery-item"><img src="EDITS3.png" alt="Foto editada 3"></div>
+
+                <div class="gallery-item"><img src="EDITS4.png" alt="Foto editada 4"></div>
+                <div class="gallery-item"><img src="EDITS5.png" alt="Foto editada 5"></div>
+                <div class="gallery-item"><img src="EDITS6.png" alt="Foto editada 6"></div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2025 Jorge Bastori. Creado con Código. <br> Disponible para entrevistas y colaboraciones.</p>
+        </footer>
+    </div>
+
+    <!-- Modal para ampliar imágenes -->
+    <div class="img-modal-overlay" id="imgModal">
+        <span class="img-modal-close" id="imgModalClose">&times;</span>
+        <div class="img-modal-content">
+            <img src="" alt="Imagen ampliada" id="imgModalImg">
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const modal = document.getElementById('imgModal');
+            const modalImg = document.getElementById('imgModalImg');
+            const modalClose = document.getElementById('imgModalClose');
+
+            if (!modal || !modalImg || !modalClose) return;
+
+            const clickableImgs = document.querySelectorAll('.gallery-item img, .project-card img');
+
+            clickableImgs.forEach((img) => {
+                img.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    modalImg.src = img.src;
+                    modal.classList.add('open');
+                });
+            });
+
+            const closeModal = () => {
+                modal.classList.remove('open');
+                modalImg.src = '';
+            };
+
+            modalClose.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('open')) {
+                    closeModal();
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>
